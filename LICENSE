@@ -1,6 +1,10 @@
-MIT License
+This repository contains software and a research dataset, licensed separately.
 
-Copyright (c) 2026 marianabeselga
+==============================================================================
+SOFTWARE (index.html and all code)  —  MIT License
+==============================================================================
+
+Copyright (c) 2026 Mariana Ramos Soares Beselga
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +23,18 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+==============================================================================
+DATASET (data.js: records, classifications, notes and summaries)
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+==============================================================================
+
+Copyright (c) 2026 Mariana Ramos Soares Beselga
+
+You are free to share and adapt the dataset for any purpose, provided you give
+appropriate credit, link to the license, and indicate if changes were made.
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The documents linked from the dataset are not covered by this license and
+remain under their publishers' terms. The dataset is a research prototype and
+is not legal advice.

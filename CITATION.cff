@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this map or its dataset, please cite it as below."
+title: "Who Governs Frontier AI? An evidence-based, interactive map of frontier AI governance"
+version: "0.1"
+date-released: "2026-10-27"
+type: dataset
+authors:
+  - family-names: "Beselga"
+    given-names: "Mariana Ramos Soares"
+abstract: >-
+  An interactive research interface and source-backed dataset mapping who can
+  request information, compel disclosure, investigate and require remedies in
+  frontier AI governance across great powers, middle powers and the Global
+  Majority, with incident tracing, governance gaps and a coalition builder.
+keywords:
+  - AI governance
+  - frontier AI
+  - middle powers
+  - Global Majority
+  - incident response
+license: MIT

@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="An evidence-based, interactive map of who can request, compel, investigate and remedy in frontier AI governance.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Who Governs Frontier AI?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: a research instrument — a slim masthead, view tabs, and a three-pane workbench
+   (filters · evidence graph · dossier) with a source drawer that slides over from the right. */
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --sunk:#E8ECF0; --ink:#121A23; --ink-2:#4A5563; --ink-3:#7A8592; --rule:#D3D9DF;
+  --accent:#23384F;
+  --great:#2F5BB7; --middle:#0E8580; --majority:#AD6F0C; --intl:#6D4BA8; --enforce:#B42318; --uncertain:#8B95A1; --industry:#4A5563;
+  --great-soft:#E3EAF8; --middle-soft:#DDF1EF; --majority-soft:#F6EBD8; --intl-soft:#ECE6F6; --enforce-soft:#F9E3E1; --uncertain-soft:#ECEFF2;
+  --ok:#1D7A46; --ok-soft:#E0F2E7;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-ui:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E1319; --surface:#151C24; --sunk:#1C252F; --ink:#E7ECF1; --ink-2:#AEB8C3; --ink-3:#7F8B98; --rule:#2A3541;
+  --accent:#A9C3E0;
+  --great:#7EA2F0; --middle:#4FC2BB; --majority:#E2A94A; --intl:#B097E6; --enforce:#F07B6E; --uncertain:#8B95A1; --industry:#AEB8C3;
+  --great-soft:#1B2945; --middle-soft:#123230; --majority-soft:#33260F; --intl-soft:#251E37; --enforce-soft:#3A1A17; --uncertain-soft:#222B35;
+  --ok:#5CC48A; --ok-soft:#14301F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0E1319; --surface:#151C24; --sunk:#1C252F; --ink:#E7ECF1; --ink-2:#AEB8C3; --ink-3:#7F8B98; --rule:#2A3541;
+  --accent:#A9C3E0;
+  --great:#7EA2F0; --middle:#4FC2BB; --majority:#E2A94A; --intl:#B097E6; --enforce:#F07B6E; --uncertain:#8B95A1; --industry:#AEB8C3;
+  --great-soft:#1B2945; --middle-soft:#123230; --majority-soft:#33260F; --intl-soft:#251E37; --enforce-soft:#3A1A17; --uncertain-soft:#222B35;
+  --ok:#5CC48A; --ok-soft:#14301F; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:14px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1480px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;text-wrap:balance;margin:0}
+.mono{font-family:var(--f-mono)}
+.muted{color:var(--ink-2)}
+.small{font-size:12.5px}
+.eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+
+/* Masthead */
+.mast{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:flex-end;justify-content:space-between;padding-top:22px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.mast h1{font-size:clamp(26px,3.4vw,38px);line-height:1.05;letter-spacing:-.01em}
+.mast .q{font-family:var(--f-display);font-style:italic;font-size:16px;color:var(--ink-2);max-width:62ch;margin-top:6px}
+.mast-meta{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.stamp{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-2);border:1px solid var(--rule);padding:3px 8px;border-radius:3px;background:var(--surface)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--surface);padding:6px 11px;border-radius:var(--r);cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--ink-3)}
+.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+
+/* Tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--rule);margin-bottom:18px;scrollbar-width:thin}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.tabs a{white-space:nowrap;padding:11px 14px 10px;text-decoration:none;color:var(--ink-2);font-weight:500;border-bottom:2px solid transparent;font-size:13.5px}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink)}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs .n{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);margin-right:5px}
+
+.view-head{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.view-head h2{font-size:26px}
+.view-head p{margin:4px 0 0;max-width:72ch;color:var(--ink-2)}
+
+/* Chips */
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:1;padding:4px 7px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);white-space:nowrap;font-weight:500}
+.chip .g{font-family:var(--f-mono);font-size:11px}
+.chip.v-primary{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.chip.v-secondary{background:var(--great-soft);border-color:transparent;color:var(--great)}
+.chip.v-partial{background:var(--majority-soft);border-color:transparent;color:var(--majority)}
+.chip.v-unverified,.chip.v-required{background:var(--uncertain-soft);border-color:var(--uncertain);border-style:dashed;color:var(--ink-2)}
+.chip.s-binding{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.s-notyet{border-color:var(--ink);color:var(--ink)}
+.chip.s-voluntary{border-color:var(--middle);color:var(--middle)}
+.chip.s-proposal,.chip.s-reco{border-style:dashed;border-color:var(--uncertain);color:var(--ink-2)}
+.chip.m-compulsory{background:var(--enforce-soft);color:var(--enforce);border-color:transparent}
+.chip.m-criminal{background:var(--enforce);color:#fff;border-color:var(--enforce)}
+.chip.m-voluntary{background:var(--middle-soft);color:var(--middle);border-color:transparent}
+.chip.gr-great{background:var(--great-soft);color:var(--great);border-color:transparent}
+.chip.gr-middle{background:var(--middle-soft);color:var(--middle);border-color:transparent}
+.chip.gr-majority{background:var(--majority-soft);color:var(--majority);border-color:transparent}
+.chip.gr-intl{background:var(--intl-soft);color:var(--intl);border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.src-ref{font-family:var(--f-mono);font-size:11px;border:1px solid var(--rule);background:var(--sunk);border-radius:3px;padding:1px 5px;cursor:pointer;color:var(--ink-2)}
+.src-ref:hover{border-color:var(--accent);color:var(--ink)}
+.src-none{font-family:var(--f-mono);font-size:11px;color:var(--ink-3)}
+
+/* Network workbench */
+.bench{display:grid;grid-template-columns:250px minmax(0,1fr) 360px;gap:14px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r)}
+.filters{padding:14px;display:flex;flex-direction:column;gap:14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);max-height:calc(100vh - 80px);overflow:auto}
+.filters fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:5px;min-width:0}
+.filters legend{padding:0;margin-bottom:4px}
+.filters label{display:flex;gap:7px;align-items:center;font-size:13px;cursor:pointer}
+.filters select,.filters input[type=search],.field{width:100%;font:inherit;font-size:13px;padding:7px 9px;border:1px solid var(--rule);border-radius:var(--r);background:var(--bg);color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--rule);background:var(--bg);padding:4px 8px;border-radius:999px;font-size:12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filter-toggle{display:none}
+.fgrid{display:contents}
+.graph-wrap{position:relative;min-width:0}
+#graph{width:100%;height:min(72vh,720px);min-height:440px;display:block;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);cursor:grab}
+#graph:active{cursor:grabbing}
+.graph-tools{position:absolute;top:10px;right:10px;display:flex;gap:4px}
+.graph-tools button{width:30px;height:30px;border:1px solid var(--rule);background:var(--surface);border-radius:4px;cursor:pointer;font-size:15px;line-height:1}
+.graph-count{position:absolute;left:12px;top:10px;font-family:var(--f-mono);font-size:11px;color:var(--ink-3);background:var(--surface);padding:2px 6px;border-radius:3px}
+.node-label{font-family:var(--f-ui);font-size:10.5px;fill:var(--ink-2);pointer-events:none;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.node{cursor:pointer}
+.node.dim,.edge.dim{opacity:.13}
+.node.sel .shape{stroke-width:3}
+.node.match .shape{stroke:var(--ink);stroke-width:2.6}
+.edge{fill:none;cursor:pointer}
+.edge-hit{fill:none;stroke:transparent;stroke-width:12;cursor:pointer}
+.edge.sel{stroke-width:3!important}
+.is-hidden{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:16px 28px;padding:12px 2px 0;font-size:12px;color:var(--ink-2)}
+.legend .grp{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.legend .grp > .eyebrow{width:100%}
+.legend svg{vertical-align:middle;overflow:visible}
+
+.dossier{padding:16px;min-height:300px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);max-height:calc(100vh - 80px);overflow:auto}
+.dossier h3{font-size:21px;line-height:1.2;margin:4px 0 8px}
+.dossier dl{margin:12px 0 0;display:grid;gap:10px}
+.dossier dt{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.dossier dd{margin:2px 0 0;font-family:var(--f-display);font-size:15px;line-height:1.45}
+.dossier .rel{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--rule);font-size:12.5px}
+.dossier .rel button{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.note{border-left:3px solid var(--uncertain);background:var(--uncertain-soft);padding:8px 10px;font-size:12.5px;border-radius:0 4px 4px 0;margin-top:10px}
+.note.warn{border-left-color:var(--enforce);background:var(--enforce-soft)}
+.empty-state{color:var(--ink-2);font-size:13.5px}
+.empty-state ul{padding-left:18px;margin:8px 0}
+
+/* Generic cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:14px 15px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card.proposal{border-style:dashed;background:transparent}
+.card h4{font-family:var(--f-display);font-size:17px;font-weight:500;margin:0;line-height:1.25}
+.card p{margin:0;font-family:var(--f-display);font-size:14.5px;line-height:1.5}
+.card .meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13px}
+.card dt{color:var(--ink-3);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:600;padding-top:1px}
+.card dd{margin:0;min-width:0}
+
+/* Trace */
+.scenario{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--enforce);border-radius:var(--r);padding:16px 18px;margin-bottom:16px}
+.scenario h3{font-size:19px}
+.scenario p{font-family:var(--f-display);font-size:15px;margin:6px 0 0;max-width:62ch}
+.holders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.holder{border:1px solid var(--rule);border-radius:4px;padding:8px 10px;background:var(--bg)}
+.holder b{display:block;font-size:12.5px}
+.holder span{font-size:12px;color:var(--ink-2)}
+.trace-ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
+.qrow{border-top:1px solid var(--rule);padding:14px 0;display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px}
+.qrow h3{font-size:18px}
+.qrow .qnum{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.qcols{display:grid;gap:10px;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr))}
+.qcol-head{font-weight:600;font-size:13px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.pcard{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:10px 12px}
+.pcard.req{border-style:dashed;background:transparent}
+.pcard.prop{border-style:dashed}
+.pcard summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:6px}
+.pcard summary::-webkit-details-marker{display:none}
+.pcard .t{font-weight:600;font-size:13.5px;line-height:1.35}
+.pcard .who{font-size:12px;color:var(--ink-2)}
+.pcard dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12.5px}
+.pcard dt{color:var(--ink-3);font-weight:600}
+.pcard dd{margin:0;min-width:0}
+.none-found{font-size:12.5px;color:var(--ink-2);border:1px dashed var(--uncertain);border-radius:var(--r);padding:9px 11px}
+
+/* Lenses */
+.lens-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.lens-bar button{border:1px solid var(--rule);background:var(--surface);padding:8px 14px;border-radius:var(--r);cursor:pointer;font-weight:500}
+.lens-bar button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--lens)}
+.lens-def{font-family:var(--f-display);font-size:16px;max-width:75ch;margin:0 0 14px}
+.entity{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.entity .edit{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12.5px;border-top:1px solid var(--rule);padding-top:8px}
+.entity textarea{width:100%;min-height:52px;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);resize:vertical}
+.edited-flag{font-size:11px;color:var(--majority);font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+
+/* Gaps */
+.st{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:3px;border:1px solid}
+.st-documented{color:var(--ink);border-color:var(--ink)}
+.st-inferred{color:var(--majority);border-color:var(--majority);border-style:dashed}
+.st-under_investigation{color:var(--ink-2);border-color:var(--uncertain);border-style:dotted}
+.catband{height:3px;border-radius:2px;margin:-14px -15px 4px}
+
+/* Coalition */
+.coal{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;margin-top:10px}
+.pick{display:flex;flex-wrap:wrap;gap:5px}
+.pick button{border:1px solid var(--rule);background:var(--bg);padding:5px 9px;border-radius:999px;font-size:12.5px;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
+.pick button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:11.5px;color:var(--ink-2);background:var(--sunk)}
+td.c{text-align:center;font-family:var(--f-mono)}
+td.yes{color:var(--ok);font-weight:600}
+td.cov-no{color:var(--enforce);font-weight:600}
+.coal-out{display:flex;flex-direction:column;gap:14px;min-width:0}
+.coal-out h4{font-family:var(--f-display);font-weight:500;font-size:17px;margin:0 0 6px}
+.coal-out ul{margin:0;padding-left:18px}
+
+/* Timeline */
+.tl{position:relative;padding-left:120px}
+.tl-year{font-family:var(--f-display);font-size:28px;margin:18px 0 6px -120px;color:var(--ink-3)}
+.tl-item{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;margin-left:-120px;padding:7px 0;border-top:1px solid var(--rule);align-items:baseline}
+.tl-item .d{font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}
+.tl-item .l{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.tl-item.future .d,.tl-item.future .lab{color:var(--ink-3)}
+.tl-today{margin-left:-120px;border-top:2px solid var(--enforce);color:var(--enforce);font-family:var(--f-mono);font-size:11.5px;padding-top:3px}
+
+/* Sources view + drawer */
+.src-row-title{font-weight:500}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--surface);border-left:1px solid var(--rule);z-index:50;transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px);box-shadow:-12px 0 30px rgba(0,0,0,.08)}
+.drawer.open{transform:none}
+.drawer header{padding:14px 16px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.drawer .body{overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.srec{border:1px solid var(--rule);border-radius:var(--r);padding:10px 12px;background:var(--bg)}
+.srec.focus{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.srec .t{font-weight:600;font-size:13.5px;line-height:1.35}
+.srec .m{font-size:12px;color:var(--ink-2);margin:4px 0}
+.srec .n{font-family:var(--f-display);font-size:14px;line-height:1.45;margin-top:6px}
+.scrim{position:fixed;inset:0;background:rgba(10,14,20,.25);z-index:40}
+
+/* About */
+.prose{max-width:74ch;font-family:var(--f-display);font-size:16px;line-height:1.55}
+.prose h3{font-size:21px;margin:22px 0 6px}
+.prose code{font-family:var(--f-mono);font-size:13px;background:var(--sunk);padding:1px 4px;border-radius:3px}
+.prose pre{font-family:var(--f-mono);font-size:12.5px;background:var(--sunk);padding:10px 12px;border-radius:4px;overflow-x:auto;line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:10px 12px;font-size:12.5px}
+.stat b{display:block;font-family:var(--f-display);font-size:17px;font-weight:500;margin-bottom:4px}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:6px 0;background:var(--sunk)}
+.bar span{display:block;height:100%}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:4px;font-size:13px;z-index:60}
+
+@media (max-width:1180px){
+  .bench{grid-template-columns:minmax(0,1fr)}
+  .filters,.dossier{position:static;max-height:none}
+  .filters{display:none}
+  .filters.open{display:flex}
+  .filter-toggle{display:inline-flex}
+  .filters .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+}
+@media (max-width:820px){
+  .scenario,.coal{grid-template-columns:minmax(0,1fr)}
+  .qrow{grid-template-columns:minmax(0,1fr)}
+  .qcols{grid-template-columns:minmax(0,1fr)}
+  .mast-meta{align-items:flex-start}
+  #graph{height:62vh;min-height:380px}
+  .tl{padding-left:0}.tl-year,.tl-item,.tl-today{margin-left:0}
+  .tl-item{grid-template-columns:90px minmax(0,1fr)}
+}
+@media (max-width:480px){ .holders{grid-template-columns:minmax(0,1fr)} .grid{grid-template-columns:minmax(0,1fr)} }
+@media (prefers-reduced-motion:reduce){ .drawer{transition:none} }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <div class="eyebrow">Evidence map · frontier AI governance</div>
+      <h1>Who Governs Frontier AI?</h1>
+      <div class="q">Who has the power, information, expertise and practical capacity to govern frontier AI — and where are the gaps?</div>
+    </div>
+    <div class="mast-meta">
+      <span class="stamp" id="stamp"></span>
+      <button class="btn" data-open-sources="all" type="button">Source drawer</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Views">
+    <a href="#network"><span class="n">1</span>Network</a>
+    <a href="#lenses"><span class="n">2</span>Power groupings</a>
+    <a href="#trace"><span class="n">3</span>Trace an incident</a>
+    <a href="#gaps"><span class="n">4</span>Gaps</a>
+    <a href="#opportunities"><span class="n">5</span>Opportunities &amp; coalitions</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#sources">Sources</a>
+    <a href="#about">About &amp; README</a>
+  </nav>
+
+  <!-- ============ VIEW 1 NETWORK ============ -->
+  <section id="v-network" data-view="network" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Global governance network</h2>
+        <p>Actors and the relationships between them. Every edge cites a source or is drawn as a dotted hypothesis. Click a node for its dossier, an edge for its evidence.</p>
+      </div>
+      <button class="btn filter-toggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
+    </div>
+    <div class="bench">
+      <aside class="panel filters" id="filters" aria-label="Network filters">
+        <div class="fgrid">
+        <fieldset>
+          <legend class="eyebrow">Search</legend>
+          <input type="search" id="q" placeholder="Actor, body, jurisdiction…" autocomplete="off">
+        </fieldset>
+        <fieldset>
+          <legend class="eyebrow">Power grouping lens</legend>
+          <div class="seg" id="fGroup"></div>
+        </fieldset>
+        <fieldset>
+          <legend class="eyebrow">Jurisdiction</legend>
+          <select id="fJx"></select>
+        </fieldset>
+        <fieldset>
+          <legend class="eyebrow">Incident stage (legal powers held)</legend>
+          <select id="fStage">
+            <option value="">Any</option>
+            <option value="request">1 · Can request information</option>
+            <option value="compel">2 · Can compel disclosure</option>
+            <option value="investigate">3 · Can investigate</option>
+            <option value="remedy">4 · Can require a remedy</option>
+            <option value="duty">Receives mandatory reports</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend class="eyebrow">Technical capability</legend>
+          <select id="fCap">
+            <option value="">Any</option>
+            <option value="evaluation">Model evaluation</option>
+            <option value="incident_response">Incident response</option>
+            <option value="criminal_investigation">Criminal investigation</option>
+            <option value="enforcement">Enforcement</option>
+            <option value="standards">Standards</option>
+          </select>
+        </fieldset>
+        <fieldset id="fEdge"><legend class="eyebrow">Relationship type</legend></fieldset>
+        <fieldset id="fVer"><legend class="eyebrow">Verification</legend></fieldset>
+        <fieldset id="fType"><legend class="eyebrow">Actor type</legend></fieldset>
+        <fieldset>
+          <label><input type="checkbox" id="fHideHyp"> Hide hypotheses and proposals</label>
+        </fieldset>
+        <button class="btn" id="resetFilters" type="button">Reset filters</button>
+        </div>
+      </aside>
+
+      <div class="graph-wrap">
+        <svg id="graph" role="img" aria-label="Network of AI governance actors"></svg>
+        <div class="graph-count" id="graphCount"></div>
+        <div class="graph-tools">
+          <button type="button" id="zin" aria-label="Zoom in">+</button>
+          <button type="button" id="zout" aria-label="Zoom out">−</button>
+          <button type="button" id="zfit" aria-label="Fit to view">⤢</button>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <aside class="panel dossier" id="dossier" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- ============ VIEW 2 LENSES ============ -->
+  <section id="v-lenses" data-view="lenses" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Power groupings</h2>
+        <p>Three lenses on the same network. Countries can sit in more than one. Each classification has a written rationale, and you can change both — edits stay in this browser and recolour the network.</p>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn" id="lensToNet" type="button">Show this lens in the network</button>
+        <button class="btn" id="lensReset" type="button">Discard my edits</button>
+      </div>
+    </div>
+    <div class="lens-bar" id="lensBar"></div>
+    <p class="lens-def" id="lensDef"></p>
+    <div class="grid" id="lensGrid"></div>
+  </section>
+
+  <!-- ============ VIEW 3 TRACE ============ -->
+  <section id="v-trace" data-view="trace" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Trace an incident</h2>
+        <p>Who can do what, under which law, when one hypothetical incident happens. Requests are separated from compulsory process, regulatory from criminal routes, and recommending a fix from requiring one.</p>
+      </div>
+    </div>
+    <div class="scenario">
+      <div>
+        <span class="chip m-criminal">Hypothetical scenario</span>
+        <h3 style="margin-top:8px">An agent breaks out</h3>
+        <p>A frontier AI agent exploits a vulnerability, accesses cloud infrastructure without authorisation, and attempts to exfiltrate model weights or sensitive information. No injury results. Evidence is split between four holders.</p>
+      </div>
+      <div class="holders">
+        <div class="holder"><b>AI developer</b><span>Model weights, agent transcripts, safety evaluations</span></div>
+        <div class="holder"><b>Cloud provider</b><span>Access logs, network telemetry, tenancy records</span></div>
+        <div class="holder"><b>Affected organisation</b><span>System logs, data inventory, its own reporting duties</span></div>
+        <div class="holder"><b>Investigators</b><span>Whatever the law lets them obtain</span></div>
+      </div>
+    </div>
+    <div class="trace-ctl">
+      <div>
+        <div class="eyebrow" style="margin-bottom:4px">Jurisdiction</div>
+        <div class="seg" id="jxPick"></div>
+      </div>
+      <label style="display:flex;gap:7px;align-items:center;font-size:13px"><input type="checkbox" id="compare"> Compare up to three</label>
+      <div class="chips small" aria-label="Key">
+        <span class="chip m-voluntary">Voluntary / request</span>
+        <span class="chip m-compulsory">Compulsory (regulatory)</span>
+        <span class="chip m-criminal">Criminal process</span>
+      </div>
+    </div>
+    <div id="traceOut"></div>
+  </section>
+
+  <!-- ============ VIEW 4 GAPS ============ -->
+  <section id="v-gaps" data-view="gaps" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Governance gaps</h2>
+        <p>Each gap says how we know: documented in a source, inferred from sources, or still under investigation. A missing record is never counted as a confirmed gap.</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:14px">
+      <div><div class="eyebrow" style="margin-bottom:4px">Category</div><div class="seg" id="gapCat"></div></div>
+      <div><div class="eyebrow" style="margin-bottom:4px">Evidence status</div><div class="seg" id="gapSt"></div></div>
+    </div>
+    <div class="grid" id="gapGrid"></div>
+  </section>
+
+  <!-- ============ VIEW 5 OPPORTUNITIES ============ -->
+  <section id="v-opportunities" data-view="opportunities" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Opportunities</h2>
+        <p>Existing initiatives sit on solid cards. Proposals sit on dashed cards and are labelled as not implemented. Feasibility and impact are described, not scored.</p>
+      </div>
+      <div class="seg" id="oppKind"></div>
+    </div>
+    <div class="grid" id="oppGrid"></div>
+
+    <div class="view-head" style="margin-top:34px">
+      <div>
+        <h2>Build a coalition</h2>
+        <p>Pick countries and blocs to see which capabilities they cover together, what they share, what they depend on outside the group, and where tensions are documented or hypothesised.</p>
+      </div>
+    </div>
+    <div class="coal">
+      <div class="panel" style="padding:14px;display:flex;flex-direction:column;gap:12px">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Presets</div>
+          <div class="seg" id="coalPresets"></div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Members</div>
+          <div class="pick" id="coalPick"></div>
+        </div>
+        <button class="btn" id="coalClear" type="button">Clear</button>
+      </div>
+      <div class="coal-out" id="coalOut"></div>
+    </div>
+  </section>
+
+  <!-- ============ TIMELINE ============ -->
+  <section id="v-timeline" data-view="timeline" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Timeline</h2>
+        <p>When rules took effect or will. Dates after today are shown in grey; the red line marks today.</p>
+      </div>
+      <select id="tlJx" class="field" style="width:auto"></select>
+    </div>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <!-- ============ SOURCES ============ -->
+  <section id="v-sources" data-view="sources" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Sources</h2>
+        <p>Every document behind the dataset. “Opened” means read directly in the research pass; “Cited” means the reference is known but was not re-opened, so claims resting only on it are marked partially verified.</p>
+      </div>
+      <input type="search" id="srcQ" class="field" style="width:260px;max-width:100%" placeholder="Filter sources…">
+    </div>
+    <div class="tbl-wrap"><table id="srcTable"></table></div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="v-about" data-view="about" hidden>
+    <div class="view-head"><div><h2>About this map &amp; README</h2></div>
+      <button class="btn" id="copyJson" type="button">Copy dataset as JSON</button></div>
+    <div class="stats" id="stats"></div>
+    <div class="prose" id="readme"></div>
+    <h3 style="font-size:21px;margin:26px 0 10px">Research queue</h3>
+    <div class="tbl-wrap"><table id="queue"></table></div>
+  </section>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Source drawer" aria-hidden="true">
+  <header>
+    <div><div class="eyebrow">Source drawer</div><div id="drawerSub" class="small muted"></div></div>
+    <button class="btn" id="drawerClose" type="button">Close</button>
+  </header>
+  <div class="body" id="drawerBody"></div>
+</aside>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="data.js"></script>
+<script>
+(() => {
+const D = window.WGF;
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const srcById = Object.fromEntries(D.SOURCES.map((s, i) => [s.id, { ...s, n: i + 1 }]));
+const actorById = Object.fromEntries(D.ACTORS.map(a => [a.id, a]));
+const TODAY = new Date(D.VERIFIED_ON + "T12:00:00");
+
+/* ---------------- vocabulary ---------------- */
+const VER = {
+  verified_primary_source: ["v-primary", "●", "Verified · primary source"],
+  supported_secondary_source: ["v-secondary", "◐", "Supported · secondary source"],
+  partially_verified: ["v-partial", "◑", "Partially verified"],
+  unverified: ["v-unverified", "○", "Unverified"],
+  research_required: ["v-required", "?", "Research required"],
+};
+const STATUS = {
+  binding_in_force: ["s-binding", "Binding · in force"],
+  enacted_not_yet_applicable: ["s-notyet", "Enacted · not yet applicable"],
+  voluntary_existing: ["s-voluntary", "Voluntary · existing"],
+  official_proposal: ["s-proposal", "Official proposal"],
+  analytical_recommendation: ["s-reco", "Analytical recommendation"],
+  unknown: ["s-proposal", "Status unknown"],
+};
+const MODE = { voluntary: ["m-voluntary", "Voluntary / request"], compulsory: ["m-compulsory", "Compulsory"], criminal: ["m-criminal", "Criminal process"] };
+const TYPE_LABEL = { government: "Government", legislature: "Legislature", regulator: "Regulator / authority", court: "Court", eval_institute: "Evaluation institute", developer: "Frontier developer", cloud: "Cloud / compute", semiconductor: "Semiconductors", standards: "Standards body", international: "International institution", research: "Research", civil_society: "Civil society", affected: "Affected parties" };
+const EDGE_LABEL = { legal_authority: "Legal authority", information_request: "Information request", compulsory_disclosure: "Compulsory disclosure", investigation: "Investigation", enforcement: "Enforcement & remedies", funding: "Funding", technical_access: "Technical access", infrastructure_dependence: "Infrastructure dependence", standards: "Standards & guidance", voluntary_commitment: "Voluntary commitment", cooperation: "International cooperation", proposed_reform: "Proposed reform" };
+const EDGE_CLASS = { legal_authority: "coercive", compulsory_disclosure: "coercive", investigation: "coercive", enforcement: "coercive",
+  information_request: "access", technical_access: "access", voluntary_commitment: "access",
+  cooperation: "coop", standards: "coop", funding: "coop", infrastructure_dependence: "dep", proposed_reform: "proposed" };
+const EDGE_COLOR = { coercive: "--enforce", access: "--middle", coop: "--intl", dep: "--industry", proposed: "--uncertain" };
+const GROUP_LABEL = { great: "Great powers", middle: "Middle powers", majority: "Global Majority", intl: "International", industry: "Industry & other" };
+
+const chipV = v => { const [c, g, l] = VER[v] || VER.research_required; return `<span class="chip ${c}" title="Verification state"><span class="g">${g}</span>${l}</span>`; };
+const chipS = s => { const [c, l] = STATUS[s] || STATUS.unknown; return `<span class="chip ${c}" title="Policy status">${l}</span>`; };
+const chipM = m => { const [c, l] = MODE[m] || MODE.voluntary; return `<span class="chip ${c}">${l}</span>`; };
+const srcRefs = ids => (ids && ids.length)
+  ? `<span class="chips">${ids.map(id => srcById[id] ? `<button type="button" class="src-ref" data-src="${esc(ids.join(","))}" data-focus="${esc(id)}" title="${esc(srcById[id].title)}">S${srcById[id].n}</button>` : "").join("")}</span>`
+  : `<span class="src-none">no source — hypothesis / research_required</span>`;
+const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 2200); }
+$("#stamp").textContent = `Legal status checked ${D.VERIFIED_ON}`;
+
+/* ---------------- classification store (editable) ---------------- */
+const LS_KEY = "wgf-classify-v1";
+let edits = {};
+try { edits = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { edits = {}; }
+const saveEdits = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(edits)); } catch (e) {} };
+const classOf = id => {
+  const base = D.CLASSIFY.find(c => c.id === id); if (!base) return null;
+  const e = edits[id] || {};
+  return { ...base, groups: e.groups || base.groups, rationale: { ...base.rationale, ...(e.rationale || {}) }, edited: !!edits[id] };
+};
+const countryKey = a => {
+  const j = a.jurisdiction || "";
+  if (j.startsWith("US")) return "US";
+  if (j.startsWith("EU")) return "EU";
+  return D.CLASSIFY.some(c => c.id === j) ? j : null;
+};
+const groupKeyOf = a => {
+  if (a.actor_type === "international") return a.power_groupings.length ? (classOf(countryKey(a) || "")?.groups[0] || a.power_groupings[0] || "intl") : "intl";
+  const k = countryKey(a);
+  if (k) { const c = classOf(k); return c && c.groups.length ? c.groups[0] : "industry"; }
+  return a.power_groupings[0] || "industry";
+};
+const groupsOf = a => {
+  if (a.actor_type === "international" && !a.power_groupings.length) return ["intl"];
+  const k = countryKey(a);
+  if (k) return classOf(k)?.groups || [];
+  return a.power_groupings.length ? a.power_groupings : ["industry"];
+};
+const GROUP_VAR = { great: "--great", middle: "--middle", majority: "--majority", intl: "--intl", industry: "--industry" };
+
+/* ---------------- routing ---------------- */
+const VIEWS = ["network", "lenses", "trace", "gaps", "opportunities", "timeline", "sources", "about"];
+let netReady = false;
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "network";
+  $$("[data-view]").forEach(s => s.hidden = s.dataset.view !== v);
+  $$("nav.tabs a").forEach(a => a.getAttribute("href") === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (v === "network" && !netReady) { initGraph(); netReady = true; }
+  if (v === "network" && netReady) requestAnimationFrame(fit);
+}
+window.addEventListener("hashchange", route);
+
+/* ---------------- source drawer ---------------- */
+function openDrawer(ids, focus) {
+  const list = ids === "all" ? D.SOURCES.map(s => s.id) : ids;
+  $("#drawerSub").textContent = ids === "all" ? `${D.SOURCES.length} sources` : `${list.length} source${list.length > 1 ? "s" : ""} behind this claim`;
+  $("#drawerBody").innerHTML = list.map(id => srcRecord(srcById[id], id === focus)).join("") || `<p class="muted">No sources.</p>`;
+  $("#drawer").classList.add("open"); $("#drawer").setAttribute("aria-hidden", "false"); $("#scrim").hidden = false;
+  const f = $(".srec.focus", $("#drawerBody")); if (f) f.scrollIntoView({ block: "nearest" });
+  $("#drawerClose").focus();
+}
+function srcRecord(s, focus) {
+  if (!s) return "";
+  const used = usage[s.id] || 0;
+  return `<article class="srec ${focus ? "focus" : ""}">
+    <div class="mono small muted">S${s.n} · ${esc(s.evidence_type.replace(/_/g, " "))} · confidence ${esc(s.confidence)}</div>
+    <div class="t"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></div>
+    <div class="m">${esc(s.publisher)} · ${esc(s.published)} · ${esc(s.jurisdiction)}</div>
+    <div class="chips"><span class="chip ${s.fetched ? "v-primary" : ""}">${s.fetched ? "Opened in research pass" : "Cited · not re-opened"}</span><span class="chip">Checked ${D.VERIFIED_ON}</span><span class="chip">Used by ${used} record${used === 1 ? "" : "s"}</span></div>
+    <div class="n">${esc(s.notes)}</div>
+    <div class="mono small muted" style="margin-top:6px;word-break:break-all">${esc(s.url)}</div>
+  </article>`;
+}
+function closeDrawer() { $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden", "true"); $("#scrim").hidden = true; }
+$("#drawerClose").addEventListener("click", closeDrawer);
+$("#scrim").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+const usage = {};
+const countUse = ids => (ids || []).forEach(id => usage[id] = (usage[id] || 0) + 1);
+D.ACTORS.forEach(a => countUse(a.sources)); D.RELATIONSHIPS.forEach(r => countUse(r.source_ids)); D.POWERS.forEach(p => countUse(p.source_ids));
+D.GAPS.forEach(g => countUse(g.source_ids)); D.OPPORTUNITIES.forEach(o => countUse(o.existing_sources)); D.TIMELINE.forEach(t => countUse(t.src));
+
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-src]");
+  if (s) { openDrawer(s.dataset.src.split(",").filter(Boolean), s.dataset.focus); return; }
+  if (e.target.closest("[data-open-sources]")) { openDrawer("all"); return; }
+  const a = e.target.closest("[data-goto-actor]");
+  if (a) { location.hash = "#network"; setTimeout(() => selectNode(a.dataset.gotoActor, true), 60); }
+});
+
+/* =================================================================
+   VIEW 1 — NETWORK
+================================================================= */
+const F = { q: "", group: "all", jx: "", stage: "", cap: "", hideHyp: false,
+  edges: new Set(Object.keys(EDGE_LABEL)), ver: new Set(Object.keys(VER)), types: new Set(Object.keys(TYPE_LABEL)) };
+let svg, gRoot, zoom, nodes, links, nodeSel, edgeSel, hitSel, selected = null;
+const W = () => $("#graph").clientWidth, H = () => $("#graph").clientHeight;
+
+function buildFilterUI() {
+  $("#fGroup").innerHTML = [["all", "All"], ["great", "Great"], ["middle", "Middle"], ["majority", "Global Majority"], ["intl", "International"]]
+    .map(([k, l]) => `<button type="button" data-g="${k}" aria-pressed="${F.group === k}">${l}</button>`).join("");
+  const jxs = [...new Set(D.ACTORS.map(a => a.jurisdiction))].sort();
+  $("#fJx").innerHTML = `<option value="">All jurisdictions</option>` + jxs.map(j => `<option>${esc(j)}</option>`).join("");
+  $("#fEdge").insertAdjacentHTML("beforeend", Object.entries(EDGE_LABEL).map(([k, l]) => `<label><input type="checkbox" data-edge="${k}" checked> ${edgeSwatch(k)} ${l}</label>`).join(""));
+  $("#fVer").insertAdjacentHTML("beforeend", Object.entries(VER).map(([k, [, g, l]]) => `<label><input type="checkbox" data-ver="${k}" checked> <span class="mono">${g}</span> ${l}</label>`).join(""));
+  $("#fType").insertAdjacentHTML("beforeend", Object.entries(TYPE_LABEL).map(([k, l]) => `<label><input type="checkbox" data-type="${k}" checked> ${l}</label>`).join(""));
+
+  $("#fGroup").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; F.group = b.dataset.g; $$("#fGroup button").forEach(x => x.setAttribute("aria-pressed", x === b)); applyFilters(); });
+  $("#q").addEventListener("input", e => { F.q = e.target.value.trim().toLowerCase(); applyFilters(); });
+  $("#q").addEventListener("keydown", e => { if (e.key === "Enter") { const m = nodes.find(n => matches(n)); if (m) selectNode(m.id, true); } });
+  $("#fJx").addEventListener("change", e => { F.jx = e.target.value; applyFilters(); });
+  $("#fStage").addEventListener("change", e => { F.stage = e.target.value; applyFilters(); });
+  $("#fCap").addEventListener("change", e => { F.cap = e.target.value; applyFilters(); });
+  $("#fHideHyp").addEventListener("change", e => { F.hideHyp = e.target.checked; applyFilters(); });
+  $("#filters").addEventListener("change", e => {
+    const t = e.target;
+    if (t.dataset.edge) { t.checked ? F.edges.add(t.dataset.edge) : F.edges.delete(t.dataset.edge); applyFilters(); }
+    if (t.dataset.ver) { t.checked ? F.ver.add(t.dataset.ver) : F.ver.delete(t.dataset.ver); applyFilters(); }
+    if (t.dataset.type) { t.checked ? F.types.add(t.dataset.type) : F.types.delete(t.dataset.type); applyFilters(); }
+  });
+  $("#resetFilters").addEventListener("click", resetFilters);
+  $("#filterToggle").addEventListener("click", e => { const o = $("#filters").classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", o); });
+}
+function resetFilters() {
+  Object.assign(F, { q: "", group: "all", jx: "", stage: "", cap: "", hideHyp: false });
+  F.edges = new Set(Object.keys(EDGE_LABEL)); F.ver = new Set(Object.keys(VER)); F.types = new Set(Object.keys(TYPE_LABEL));
+  $("#q").value = ""; $("#fJx").value = ""; $("#fStage").value = ""; $("#fCap").value = ""; $("#fHideHyp").checked = false;
+  $$("#filters input[type=checkbox][data-edge],#filters input[data-ver],#filters input[data-type]").forEach(i => i.checked = true);
+  $$("#fGroup button").forEach(x => x.setAttribute("aria-pressed", x.dataset.g === "all"));
+  selected = null; applyFilters(); renderDossierHome(); fit();
+}
+function edgeSwatch(type) {
+  const cls = EDGE_CLASS[type], dash = type === "proposed_reform" ? "6 3 2 3" : "";
+  return `<svg width="22" height="8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" stroke="var(${EDGE_COLOR[cls]})" stroke-width="2" ${dash ? `stroke-dasharray="${dash}"` : ""}/></svg>`;
+}
+
+const SHAPE = { government: d3.symbolCircle, legislature: d3.symbolCircle, regulator: d3.symbolSquare, court: d3.symbolSquare, eval_institute: d3.symbolDiamond,
+  developer: d3.symbolTriangle, cloud: d3.symbolWye, semiconductor: d3.symbolCross, standards: d3.symbolStar, research: d3.symbolCircle, civil_society: d3.symbolSquare, affected: d3.symbolTriangle };
+const HOLLOW = new Set(["research", "civil_society", "affected", "legislature"]);
+const hexPath = r => d3.range(6).map(i => { const a = Math.PI / 3 * i - Math.PI / 6; return [r * Math.cos(a), r * Math.sin(a)]; }).map((p, i) => (i ? "L" : "M") + p.join(",")).join("") + "Z";
+const shapePath = (type, size = 260) => type === "international" ? hexPath(Math.sqrt(size) * .62) : d3.symbol().type(SHAPE[type] || d3.symbolCircle).size(size)();
+const edgeDash = r => r.relationship_type === "proposed_reform" ? "7 3 2 3" : (r.hypothesis || r.verification === "unverified" || r.verification === "research_required") ? "2 3" : r.verification === "partially_verified" ? "6 3" : null;
+const isHyp = r => r.hypothesis || r.relationship_type === "proposed_reform" || r.status === "official_proposal" || r.status === "analytical_recommendation";
+
+const CLUSTERS = ["US", "UK", "EU", "France", "International", "Africa", "India", "Brazil", "Canada", "Australia", "Singapore", "Southeast Asia", "South Korea", "Japan", "China", "Industry"];
+const clusterOf = a => {
+  if (["developer", "cloud", "semiconductor"].includes(a.actor_type)) return a.jurisdiction === "China" ? "China" : "Industry";
+  if (a.id === "affected" || a.id === "caidp") return "International";
+  const k = countryKey(a);
+  if (k && ["Kenya", "South Africa", "Nigeria", "Rwanda", "Africa"].includes(k)) return "Africa";
+  if (k) return k;
+  return "International";
+};
+
+function initGraph() {
+  buildFilterUI(); buildLegend();
+  svg = d3.select("#graph");
+  const defs = svg.append("defs");
+  Object.entries(EDGE_COLOR).forEach(([k, v]) => {
+    defs.append("marker").attr("id", "arr-" + k).attr("viewBox", "0 -4 8 8").attr("refX", 7).attr("refY", 0).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto")
+      .append("path").attr("d", "M0,-4L8,0L0,4Z").attr("fill", `var(${v})`);
+  });
+  gRoot = svg.append("g");
+  zoom = d3.zoom().scaleExtent([0.25, 4]).on("zoom", e => gRoot.attr("transform", e.transform));
+  svg.call(zoom).on("dblclick.zoom", null);
+  svg.on("click", e => { if (e.target === svg.node()) { selected = null; highlight(); renderDossierHome(); } });
+
+  nodes = D.ACTORS.map(a => ({ ...a }));
+  links = D.RELATIONSHIPS.map((r, i) => ({ ...r, id: "e" + i, source: r.source_actor_id, target: r.target_actor_id }));
+  const R0 = 520, centers = {};
+  CLUSTERS.forEach((c, i) => {
+    if (c === "International") { centers[c] = { x: 0, y: 0 }; return; }
+    const ang = (i / (CLUSTERS.length - 1)) * Math.PI * 2 - Math.PI / 2;
+    centers[c] = { x: Math.cos(ang) * R0, y: Math.sin(ang) * R0 * .72 };
+  });
+  nodes.forEach(n => { const c = centers[clusterOf(n)]; n.x = c.x + (Math.random() - .5) * 40; n.y = c.y + (Math.random() - .5) * 40; });
+  const sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links).id(d => d.id).distance(90).strength(.08))
+    .force("charge", d3.forceManyBody().strength(-260))
+    .force("x", d3.forceX(d => centers[clusterOf(d)].x).strength(.22))
+    .force("y", d3.forceY(d => centers[clusterOf(d)].y).strength(.22))
+    .force("collide", d3.forceCollide(30)).stop();
+  for (let i = 0; i < 420; i++) sim.tick();
+
+  const eg = gRoot.append("g");
+  edgeSel = eg.selectAll("path.edge").data(links).join("path").attr("class", "edge")
+    .attr("stroke", d => `var(${EDGE_COLOR[EDGE_CLASS[d.relationship_type]]})`)
+    .attr("stroke-width", d => d.verification === "verified_primary_source" ? 1.8 : 1.3)
+    .attr("stroke-opacity", .8)
+    .attr("stroke-dasharray", d => edgeDash(d))
+    .attr("marker-end", d => `url(#arr-${EDGE_CLASS[d.relationship_type]})`);
+  hitSel = eg.selectAll("path.edge-hit").data(links).join("path").attr("class", "edge-hit")
+    .on("click", (e, d) => { e.stopPropagation(); selectEdge(d); })
+    .append("title").text(d => `${EDGE_LABEL[d.relationship_type]}: ${d.source.short || d.source.name} → ${d.target.short || d.target.name}`);
+  hitSel = eg.selectAll("path.edge-hit");
+
+  const ng = gRoot.append("g");
+  nodeSel = ng.selectAll("g.node").data(nodes).join("g").attr("class", "node").attr("tabindex", 0).attr("role", "button")
+    .attr("aria-label", d => `${d.name} — ${TYPE_LABEL[d.actor_type]}`)
+    .on("click", (e, d) => { e.stopPropagation(); selectNode(d.id); })
+    .on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectNode(d.id); } })
+    .on("mouseenter", (e, d) => { if (!selected) highlight(d.id); })
+    .on("mouseleave", () => { if (!selected) highlight(); })
+    .call(d3.drag().on("start", function () { d3.select(this).raise(); }).on("drag", (e, d) => { d.x = e.x; d.y = e.y; positions(); }));
+  nodeSel.append("path").attr("class", "shape");
+  nodeSel.append("text").attr("class", "node-label").attr("text-anchor", "middle").attr("dy", 24).text(d => d.short || d.name);
+  nodeSel.append("title").text(d => d.name);
+  recolor(); positions(); applyFilters(); renderDossierHome();
+
+  $("#zin").onclick = () => svg.transition().duration(200).call(zoom.scaleBy, 1.3);
+  $("#zout").onclick = () => svg.transition().duration(200).call(zoom.scaleBy, 1 / 1.3);
+  $("#zfit").onclick = fit;
+  window.addEventListener("resize", () => { if (!$("#v-network").hidden) fit(); });
+  requestAnimationFrame(fit);
+}
+function recolor() {
+  if (!nodeSel) return;
+  nodeSel.select("path.shape")
+    .attr("d", d => shapePath(d.actor_type))
+    .attr("fill", d => HOLLOW.has(d.actor_type) ? "var(--surface)" : `var(${GROUP_VAR[groupKeyOf(d)]})`)
+    .attr("stroke", d => HOLLOW.has(d.actor_type) ? `var(${GROUP_VAR[groupKeyOf(d)]})` : "var(--surface)")
+    .attr("stroke-width", d => HOLLOW.has(d.actor_type) ? 2.2 : 1.5)
+    .attr("stroke-dasharray", d => ["unverified", "research_required"].includes(d.verification_status) ? "3 2" : null);
+}
+function positions() {
+  const off = (a, b, r) => { const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1; return [a.x + dx / L * r, a.y + dy / L * r, b.x - dx / L * (r + 3), b.y - dy / L * (r + 3)]; };
+  const pathD = d => { const [x1, y1, x2, y2] = off(d.source, d.target, 13); const mx = (x1 + x2) / 2 + (y2 - y1) * .08, my = (y1 + y2) / 2 - (x2 - x1) * .08; return `M${x1},${y1}Q${mx},${my} ${x2},${y2}`; };
+  edgeSel.attr("d", pathD); hitSel.attr("d", pathD);
+  nodeSel.attr("transform", d => `translate(${d.x},${d.y})`);
+}
+function fit() {
+  if (!nodeSel) return;
+  const vis = nodes.filter(n => !n._hidden); if (!vis.length) return;
+  const xs = vis.map(n => n.x), ys = vis.map(n => n.y);
+  const [x0, x1, y0, y1] = [Math.min(...xs) - 60, Math.max(...xs) + 60, Math.min(...ys) - 50, Math.max(...ys) + 50];
+  const k = Math.min(3, .95 / Math.max((x1 - x0) / W(), (y1 - y0) / H()));
+  svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity.translate(W() / 2, H() / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
+}
+const matches = n => !F.q || [n.name, n.short, n.jurisdiction, n.formal_mandate, TYPE_LABEL[n.actor_type]].join(" ").toLowerCase().includes(F.q);
+function nodePasses(n) {
+  if (!F.types.has(n.actor_type)) return false;
+  if (!F.ver.has(n.verification_status)) return false;
+  if (F.jx && n.jurisdiction !== F.jx) return false;
+  if (F.group !== "all" && !groupsOf(n).includes(F.group)) return false;
+  if (F.cap && !(n.governance_domains || []).includes(F.cap)) return false;
+  if (F.stage && !D.POWERS.some(p => p.actor === n.id && p.question === F.stage)) return false;
+  return true;
+}
+function applyFilters() {
+  if (!nodeSel) return;
+  nodes.forEach(n => n._hidden = !nodePasses(n));
+  links.forEach(l => l._hidden = l.source._hidden || l.target._hidden || !F.edges.has(l.relationship_type) || !F.ver.has(l.verification) || (F.hideHyp && isHyp(l)));
+  nodeSel.classed("is-hidden", d => d._hidden).classed("match", d => !!F.q && matches(d));
+  edgeSel.classed("is-hidden", d => d._hidden); hitSel.classed("is-hidden", d => d._hidden);
+  $("#graphCount").textContent = `${nodes.filter(n => !n._hidden).length}/${nodes.length} actors · ${links.filter(l => !l._hidden).length}/${links.length} relationships`;
+  highlight(selected && selected.kind === "node" ? selected.id : null);
+}
+function highlight(id) {
+  const q = F.q;
+  if (selected && selected.kind === "edge") {
+    const e = selected.d;
+    nodeSel.classed("dim", d => d !== e.source && d !== e.target).classed("sel", false);
+    edgeSel.classed("dim", d => d !== e).classed("sel", d => d === e); return;
+  }
+  if (!id) {
+    nodeSel.classed("dim", d => !!q && !matches(d)).classed("sel", false);
+    edgeSel.classed("dim", d => !!q && !(matches(d.source) || matches(d.target))).classed("sel", false); return;
+  }
+  const nb = new Set([id]); links.forEach(l => { if (l._hidden) return; if (l.source.id === id) nb.add(l.target.id); if (l.target.id === id) nb.add(l.source.id); });
+  nodeSel.classed("dim", d => !nb.has(d.id)).classed("sel", d => d.id === id);
+  edgeSel.classed("dim", d => d.source.id !== id && d.target.id !== id).classed("sel", false);
+}
+function selectNode(id, center) {
+  if (!nodeSel) return;
+  const n = nodes.find(x => x.id === id); if (!n) return;
+  if (n._hidden) { resetFilters(); }
+  selected = { kind: "node", id }; highlight(id); renderActor(n);
+  if (center) { const t = d3.zoomTransform(svg.node()); svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity.translate(W() / 2, H() / 2).scale(Math.max(t.k, 1.1)).translate(-n.x, -n.y)); }
+}
+function selectEdge(d) { selected = { kind: "edge", d }; highlight(); renderEdge(d); }
+
+function renderDossierHome() {
+  const c = k => D.ACTORS.filter(a => a.verification_status === k).length;
+  $("#dossier").innerHTML = `<div class="eyebrow">Dossier</div><h3>Select an actor or a relationship</h3>
+    <div class="empty-state"><p>The map holds ${D.ACTORS.length} actors and ${D.RELATIONSHIPS.length} relationships across ${D.JURISDICTIONS.length} traced jurisdictions. Start with:</p>
+    <ul>
+      <li><button class="src-ref" data-goto-actor="eu-aio">EU AI Office</button> — binding powers over GPAI providers since 2 Aug 2026</li>
+      <li><button class="src-ref" data-goto-actor="uk-aisi">UK AISI</button> — strong testing capacity, no statutory powers</li>
+      <li><button class="src-ref" data-goto-actor="cn-tc260">TC260</button> — China's framework 2.0 is a technical document, not law</li>
+      <li><button class="src-ref" data-goto-actor="ke-gov">Kenya</button> — the only African member of the evaluators' network</li>
+    </ul>
+    <p class="small">Node shape = actor type. Fill = power-grouping lens. Dashed outline = unverified record. Edge colour = relationship class; dotted = hypothesis; dash-dot = proposal.</p>
+    <div class="chips">${chipV("verified_primary_source")} ${c("verified_primary_source")} ${chipV("supported_secondary_source")} ${c("supported_secondary_source")} ${chipV("partially_verified")} ${c("partially_verified")} ${chipV("unverified")} ${c("unverified")} ${chipV("research_required")} ${c("research_required")}</div></div>`;
+}
+function renderActor(a) {
+  const powers = D.POWERS.filter(p => p.actor === a.id);
+  const out = links.filter(l => l.source.id === a.id), inn = links.filter(l => l.target.id === a.id);
+  const relRow = (l, dir) => { const o = dir === "out" ? l.target : l.source; return `<div class="rel"><span>${dir === "out" ? "→" : "←"} <button type="button" data-rel="${l.id}">${esc(EDGE_LABEL[l.relationship_type])}</button> ${dir === "out" ? "to" : "from"} <button type="button" data-goto-actor="${o.id}">${esc(o.short || o.name)}</button>${isHyp(l) ? ' <span class="muted small">(hypothesis/proposal)</span>' : ""}</span>${srcRefs(l.source_ids)}</div>`; };
+  const grp = groupsOf(a).map(g => `<span class="chip gr-${g === "industry" ? "" : g}">${GROUP_LABEL[g]}</span>`).join("");
+  const dd = (k, v) => v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : "";
+  $("#dossier").innerHTML = `<div class="eyebrow">${esc(TYPE_LABEL[a.actor_type])} · ${esc(a.jurisdiction)}</div>
+    <h3>${esc(a.name)}</h3>
+    <div class="chips">${chipV(a.verification_status)} ${grp}</div>
+    ${a.status_note ? `<div class="note">${esc(a.status_note)}</div>` : ""}
+    <dl>
+      ${dd("Formal mandate", a.formal_mandate)}
+      ${dd("Legal basis", a.legal_basis)}
+      ${dd("Technical capabilities", a.technical_capabilities)}
+      ${dd("Resources & constraints", a.resource_constraints)}
+      ${dd("Evidence it can access", a.evidence_access)}
+      <div><dt>Sources</dt><dd>${srcRefs(a.sources)} <span class="small muted">last verified ${esc(a.last_verified)}</span></dd></div>
+    </dl>
+    ${powers.length ? `<h4 class="eyebrow" style="margin:16px 0 6px">Legal powers & duties (${powers.length})</h4>` + powers.map(powerCard).join("") : ""}
+    <h4 class="eyebrow" style="margin:16px 0 4px">Relationships (${out.length + inn.length})</h4>
+    ${out.map(l => relRow(l, "out")).join("")}${inn.map(l => relRow(l, "in")).join("") || ""}
+    ${!out.length && !inn.length ? '<p class="small muted">No relationships recorded.</p>' : ""}`;
+  $$("#dossier [data-rel]").forEach(b => b.onclick = () => selectEdge(links.find(l => l.id === b.dataset.rel)));
+}
+function renderEdge(l) {
+  const dd = (k, v) => v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : "";
+  $("#dossier").innerHTML = `<div class="eyebrow">Relationship · ${esc(EDGE_LABEL[l.relationship_type])}</div>
+    <h3><button class="src-ref" style="font-size:14px" data-goto-actor="${l.source.id}">${esc(l.source.short || l.source.name)}</button> → <button class="src-ref" style="font-size:14px" data-goto-actor="${l.target.id}">${esc(l.target.short || l.target.name)}</button></h3>
+    <div class="chips">${chipV(l.verification)} ${chipS(l.status)} <span class="chip">Confidence: ${esc(l.confidence)}</span></div>
+    ${isHyp(l) ? `<div class="note">${l.hypothesis ? "Analytical hypothesis — not established by a cited source." : "Proposal or reform — not existing law."}</div>` : ""}
+    <dl>
+      ${dd("What the evidence shows", l.description)}
+      ${dd("Jurisdiction", l.jurisdiction)}
+      ${dd("Legal basis", l.legal_basis)}
+      ${dd("Limitations", l.limitations)}
+      <div><dt>Sources</dt><dd>${srcRefs(l.source_ids)}</dd></div>
+    </dl>`;
+}
+function buildLegend() {
+  const shapes = Object.keys(TYPE_LABEL).map(t => `<span><svg width="16" height="16" viewBox="-9 -9 18 18" aria-hidden="true"><path d="${shapePath(t, 120)}" fill="${HOLLOW.has(t) ? "var(--surface)" : "var(--ink-2)"}" stroke="var(--ink-2)" stroke-width="${HOLLOW.has(t) ? 1.6 : 0}"/></svg> ${TYPE_LABEL[t]}</span>`).join("");
+  const groups = Object.entries(GROUP_LABEL).map(([k, l]) => `<span><span class="dot" style="background:var(${GROUP_VAR[k]})"></span> ${l}</span>`).join("");
+  const edges = [["coercive", "Authority · compulsion · investigation · enforcement"], ["access", "Requests · technical access · voluntary"], ["coop", "Cooperation · standards · funding"], ["dep", "Dependence"]]
+    .map(([k, l]) => `<span><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="var(${EDGE_COLOR[k]})" stroke-width="2"/></svg> ${l}</span>`).join("")
+    + `<span><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="6 3"/></svg> partially verified</span>`
+    + `<span><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="2 3"/></svg> hypothesis / unverified</span>`
+    + `<span><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="var(--uncertain)" stroke-width="2" stroke-dasharray="7 3 2 3"/></svg> proposed reform</span>`;
+  $("#legend").innerHTML = `<div class="grp"><span class="eyebrow">Shape · actor type</span>${shapes}</div><div class="grp"><span class="eyebrow">Fill · grouping lens</span>${groups}</div><div class="grp"><span class="eyebrow">Line · relationship</span>${edges}</div>`;
+}
+
+/* =================================================================
+   POWER CARD (shared by dossier + trace)
+================================================================= */
+function powerCard(p) {
+  const a = actorById[p.actor];
+  const req = p.verification === "research_required", prop = ["official_proposal", "analytical_recommendation", "enacted_not_yet_applicable"].includes(p.policy_status);
+  const row = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : "";
+  return `<details class="pcard ${req ? "req" : ""} ${prop ? "prop" : ""}">
+    <summary><span class="t">${esc(p.title)}</span>
+      <span class="who">${a ? `<button type="button" class="src-ref" data-goto-actor="${a.id}">${esc(a.short || a.name)}</button>` : ""} · ${esc(p.basis)}</span>
+      <span class="chips">${chipM(p.mode)} ${chipS(p.policy_status)} ${chipV(p.verification)}</span></summary>
+    <dl>
+      ${row("Conditions", p.conditions)}${row("Limitations", p.limitations)}${row("Evidence", p.evidence)}${row("Technical capacity", p.capacity)}
+      ${row("Needs cooperation from", p.cooperation)}${row("Remedies", p.remedies)}${row("Effective", p.effective)}
+      <dt>Sources</dt><dd>${srcRefs(p.source_ids)}</dd>
+    </dl></details>`;
+}
+
+/* =================================================================
+   VIEW 2 — LENSES
+================================================================= */
+let lens = "middle";
+const LENS_VAR = { great: "--great", middle: "--middle", majority: "--majority" };
+function renderLenses() {
+  $("#lensBar").innerHTML = Object.entries(D.GROUPINGS).map(([k, g]) => {
+    const n = D.CLASSIFY.filter(c => classOf(c.id).groups.includes(k)).length;
+    return `<button type="button" data-lens="${k}" aria-pressed="${lens === k}" style="--lens:var(${LENS_VAR[k]})"><span class="dot" style="background:var(${LENS_VAR[k]})"></span> ${g.label} <span class="mono small muted">${n}</span></button>`;
+  }).join("");
+  $("#lensDef").textContent = D.GROUPINGS[lens].definition;
+  const members = D.CLASSIFY.map(c => classOf(c.id)).filter(c => c.groups.includes(lens));
+  $("#lensGrid").innerHTML = members.map(c => {
+    const co = D.COALITION[c.id] || { tags: {}, interests: [], depends_on: [] };
+    const caps = Object.entries(co.tags);
+    const actors = D.ACTORS.filter(a => countryKey(a) === c.id);
+    const others = c.groups.filter(g => g !== lens);
+    const deps = co.depends_on.map(d => { const dc = classOf(d); return dc ? `${esc(dc.name)} (${dc.groups.map(g => D.GROUPINGS[g].label).join(", ")})` : esc(d); });
+    const rels = D.RELATIONSHIPS.filter(r => actors.some(a => a.id === r.source_actor_id) && (() => { const t = actorById[r.target_actor_id]; const tk = t && countryKey(t); return t && (!tk || tk !== c.id) && !(tk && classOf(tk)?.groups.includes(lens)); })()).length;
+    return `<article class="card entity">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h4>${esc(c.name)}</h4>${c.edited ? '<span class="edited-flag">Edited</span>' : ""}</div>
+      <div class="chips">${c.groups.map(g => `<span class="chip gr-${g}">${D.GROUPINGS[g].label}</span>`).join("")}</div>
+      <p><b style="font-family:var(--f-ui);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)">Rationale</b><br>${esc(c.rationale[lens] || "No rationale written for this lens.")}</p>
+      <dl>
+        <dt>Capabilities</dt><dd>${caps.length ? caps.map(([t, s]) => `${esc(D.TAGS[t])} ${s.length ? srcRefs(s) : '<span class="src-none">hypothesis</span>'}`).join("<br>") : '<span class="muted">None recorded — research_required</span>'}</dd>
+        <dt>Interests</dt><dd>${esc(co.interests.join("; ") || "—")}</dd>
+        <dt>Depends on</dt><dd>${deps.join("; ") || "—"}</dd>
+        <dt>Also in</dt><dd>${others.map(g => D.GROUPINGS[g].label).join(", ") || "—"}</dd>
+        <dt>Actors mapped</dt><dd>${actors.map(a => `<button type="button" class="src-ref" data-goto-actor="${a.id}">${esc(a.short || a.name)}</button>`).join(" ") || "—"}</dd>
+        <dt>Cross-lens links</dt><dd>${rels} relationship${rels === 1 ? "" : "s"} to actors outside this lens</dd>
+      </dl>
+      <div class="edit">
+        <span class="eyebrow">Edit classification</span>
+        ${Object.keys(D.GROUPINGS).map(g => `<label><input type="checkbox" data-cls="${c.id}" data-grp="${g}" ${c.groups.includes(g) ? "checked" : ""}> ${D.GROUPINGS[g].label}</label>`).join("")}
+        <textarea id="rat-${c.id.replace(/\s/g, "_")}-${lens}" data-rat="${c.id}" aria-label="Rationale for ${esc(c.name)} as ${D.GROUPINGS[lens].label}">${esc(c.rationale[lens] || "")}</textarea>
+      </div>
+    </article>`;
+  }).join("") || `<p class="muted">No countries in this lens. Add some by editing classifications in another lens.</p>`;
+}
+$("#lensBar").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lens = b.dataset.lens; renderLenses(); });
+$("#lensGrid").addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.cls) {
+    const c = classOf(t.dataset.cls); let g = new Set(c.groups); t.checked ? g.add(t.dataset.grp) : g.delete(t.dataset.grp);
+    if (!g.size) { t.checked = true; toast("Keep at least one grouping — every country needs a lens"); return; }
+    edits[t.dataset.cls] = { ...(edits[t.dataset.cls] || {}), groups: [...g] }; saveEdits(); renderLenses(); recolor(); applyFilters(); toast("Classification saved in this browser");
+  }
+  if (t.dataset.rat) {
+    const id = t.dataset.rat; edits[id] = { ...(edits[id] || {}), rationale: { ...((edits[id] || {}).rationale || {}), [lens]: t.value } }; saveEdits(); toast("Rationale saved in this browser");
+  }
+});
+$("#lensReset").addEventListener("click", () => { edits = {}; saveEdits(); renderLenses(); recolor(); applyFilters(); toast("Edits discarded"); });
+$("#lensToNet").addEventListener("click", () => { location.hash = "#network"; setTimeout(() => { F.group = lens; $$("#fGroup button").forEach(x => x.setAttribute("aria-pressed", x.dataset.g === lens)); applyFilters(); fit(); }, 80); });
+
+/* =================================================================
+   VIEW 3 — TRACE
+================================================================= */
+let traceJx = ["US"]; let compare = false;
+const QUESTIONS = [
+  ["duty", "Reporting", "Is anyone obliged to report it?", "Mandatory reporting duties that this scenario may trigger, and their conditions."],
+  ["request", "1", "Who can request information?", "Requests and voluntary channels. Recipients may decline."],
+  ["compel", "2", "Who can compel disclosure?", "Compulsory process under a named legal authority."],
+  ["investigate", "3", "Who can investigate?", "Technical evaluation, regulatory investigation and criminal investigation."],
+  ["remedy", "4", "Who can require a remedy?", "Power to order, not merely recommend, a fix — or to sanction."],
+];
+function renderTrace() {
+  $("#jxPick").innerHTML = D.JURISDICTIONS.map(j => `<button type="button" data-jx="${esc(j)}" aria-pressed="${traceJx.includes(j)}">${esc(j)}</button>`).join("");
+  const cols = traceJx;
+  $("#traceOut").innerHTML = QUESTIONS.map(([k, num, q, sub]) => `<div class="qrow">
+      <div><div class="qnum">${num}</div><h3>${q}</h3><p class="small muted" style="margin:4px 0 0">${sub}</p></div>
+      <div class="qcols" style="--cols:${cols.length}">${cols.map(jx => {
+        const ps = D.POWERS.filter(p => p.jx === jx && p.question === k);
+        return `<div style="display:flex;flex-direction:column;gap:8px;min-width:0">${cols.length > 1 ? `<div class="qcol-head">${esc(jx)}</div>` : ""}
+          ${ps.length ? ps.map(powerCard).join("") : `<div class="none-found"><span class="chip v-required"><span class="g">?</span>Research required</span><br>No record in the dataset for ${esc(jx)}. This is not evidence that no power exists.</div>`}</div>`;
+      }).join("")}</div></div>`).join("");
+}
+$("#jxPick").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const j = b.dataset.jx;
+  if (!compare) traceJx = [j];
+  else if (traceJx.includes(j)) { if (traceJx.length > 1) traceJx = traceJx.filter(x => x !== j); }
+  else { traceJx = [...traceJx, j].slice(-3); }
+  renderTrace();
+});
+$("#compare").addEventListener("change", e => { compare = e.target.checked; if (compare && traceJx.length === 1) traceJx = [traceJx[0], traceJx[0] === "EU" ? "UK" : "EU"]; if (!compare) traceJx = [traceJx[0]]; renderTrace(); });
+
+/* =================================================================
+   VIEW 4 — GAPS
+================================================================= */
+const GAP_CAT = { legal: ["Legal authority", "--enforce"], staffing: ["Staffing & resources", "--majority"], access: ["Access", "--middle"], expertise: ["Expertise", "--great"], coordination: ["Coordination", "--intl"], representation: ["Representation & distribution", "--industry"] };
+const GAP_ST = { documented: "Documented", inferred: "Inferred from evidence", under_investigation: "Under investigation" };
+let gapCat = "all", gapSt = "all";
+function renderGaps() {
+  $("#gapCat").innerHTML = [["all", "All"], ...Object.entries(GAP_CAT).map(([k, [l]]) => [k, l])].map(([k, l]) => `<button type="button" data-c="${k}" aria-pressed="${gapCat === k}">${l}${k !== "all" ? ` <span class="mono">${D.GAPS.filter(g => g.category === k).length}</span>` : ""}</button>`).join("");
+  $("#gapSt").innerHTML = [["all", "All"], ...Object.entries(GAP_ST)].map(([k, l]) => `<button type="button" data-s="${k}" aria-pressed="${gapSt === k}">${l}</button>`).join("");
+  const list = D.GAPS.filter(g => (gapCat === "all" || g.category === gapCat) && (gapSt === "all" || g.evidence_status === gapSt));
+  $("#gapGrid").innerHTML = list.map(g => `<article class="card">
+      <div class="catband" style="background:var(${GAP_CAT[g.category][1]})"></div>
+      <div class="meta"><span class="eyebrow">${GAP_CAT[g.category][0]}</span><span class="st st-${g.evidence_status}">${GAP_ST[g.evidence_status]}</span></div>
+      <h4>${esc(g.title)}</h4><p>${esc(g.detail)}</p>
+      <div class="meta small"><span class="muted">${esc(g.jurisdictions.join(" · "))}</span></div>
+      <div>${srcRefs(g.source_ids)}</div></article>`).join("") || `<p class="muted">No gaps match these filters.</p>`;
+}
+$("#gapCat").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { gapCat = b.dataset.c; renderGaps(); } });
+$("#gapSt").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { gapSt = b.dataset.s; renderGaps(); } });
+
+/* =================================================================
+   VIEW 5 — OPPORTUNITIES + COALITION
+================================================================= */
+let oppKind = "all";
+function renderOpps() {
+  $("#oppKind").innerHTML = [["all", "All"], ["existing", "Existing initiatives"], ["proposal", "Proposals"]].map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${oppKind === k}">${l}</button>`).join("");
+  const list = D.OPPORTUNITIES.filter(o => oppKind === "all" || o.kind === oppKind);
+  const row = (k, v) => `<dt>${k}</dt><dd>${esc(v || "—")}</dd>`;
+  $("#oppGrid").innerHTML = list.map(o => `<article class="card ${o.kind === "proposal" ? "proposal" : ""}">
+    <div class="meta"><span class="chip ${o.kind === "proposal" ? "s-reco" : "s-voluntary"}">${o.kind === "proposal" ? "Proposal · not implemented" : "Existing initiative"}</span>${chipS(o.policy_status)} ${chipV(o.verification)}</div>
+    <h4>${esc(o.title)}</h4>
+    <dl>${row("Problem", o.problem)}${row("Intervention", o.intervention)}<dt>Existing</dt><dd>${esc(o.existing)} ${srcRefs(o.existing_sources)}</dd>
+    ${row("Lead actors", o.leads.join(", "))}${row("Partners", o.partners.join(", "))}${row("Resources", o.resources)}${row("Obstacles", o.obstacles)}${row("Benefits", o.benefits)}${row("Horizon", o.horizon)}</dl>
+  </article>`).join("");
+}
+$("#oppKind").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { oppKind = b.dataset.k; renderOpps(); } });
+
+let coal = new Set(["Canada", "South Korea", "Australia", "Singapore", "Kenya"]);
+const PRESETS = [
+  ["Middle-power evaluation compact", ["Canada", "South Korea", "Australia", "Singapore", "UK", "Japan"]],
+  ["Global Majority evaluation lab", ["Kenya", "Africa", "India", "Brazil", "Rwanda", "Nigeria"]],
+  ["Bridging coalition", ["EU", "India", "Brazil", "South Korea", "Kenya"]],
+];
+function renderCoalition() {
+  $("#coalPresets").innerHTML = PRESETS.map(([l], i) => `<button type="button" data-p="${i}" aria-pressed="false">${l}</button>`).join("");
+  $("#coalPick").innerHTML = D.CLASSIFY.map(c => { const cc = classOf(c.id); return `<button type="button" data-c="${esc(c.id)}" aria-pressed="${coal.has(c.id)}">${cc.groups.map(g => `<span class="dot" style="background:var(${LENS_VAR[g]})"></span>`).join("")}${esc(c.name)}</button>`; }).join("");
+  const m = [...coal];
+  if (!m.length) { $("#coalOut").innerHTML = `<div class="none-found">Pick at least one country or bloc, or start from a preset.</div>`; return; }
+  const tagRows = Object.entries(D.TAGS).map(([t, label]) => {
+    const cells = m.map(id => { const s = (D.COALITION[id]?.tags || {})[t]; return s ? `<td class="c yes" title="${s.length ? "Sourced" : "Hypothesis"}">✓${s.length ? "" : "*"}</td>` : `<td class="c muted">–</td>`; });
+    const any = m.some(id => (D.COALITION[id]?.tags || {})[t]);
+    return `<tr><th scope="row" style="background:transparent;font-weight:500;color:var(--ink);font-size:12.5px">${label}</th>${cells.join("")}<td class="c ${any ? "yes" : "cov-no"}">${any ? "covered" : "gap"}</td></tr>`;
+  }).join("");
+  const interestCount = {}; m.forEach(id => (D.COALITION[id]?.interests || []).forEach(i => { if (i !== "research_required") (interestCount[i] = interestCount[i] || []).push(id); }));
+  const shared = Object.entries(interestCount).filter(([, v]) => v.length > 1);
+  const ext = [], internal = [];
+  m.forEach(id => (D.COALITION[id]?.depends_on || []).forEach(d => (coal.has(d) ? internal : ext).push([id, d])));
+  const tens = D.TENSIONS.filter(t => coal.has(t.a) && coal.has(t.b));
+  const lensCount = Object.keys(D.GROUPINGS).map(g => [g, m.filter(id => classOf(id)?.groups.includes(g)).length]);
+  const nm = id => esc(classOf(id)?.name || id);
+  $("#coalOut").innerHTML = `
+    <div class="chips">${lensCount.map(([g, n]) => `<span class="chip gr-${g}">${D.GROUPINGS[g].label}: ${n}</span>`).join("")}</div>
+    <div><h4>Capability coverage</h4>
+      <div class="tbl-wrap"><table><thead><tr><th>Capability</th>${m.map(id => `<th>${nm(id)}</th>`).join("")}<th>Coalition</th></tr></thead><tbody>${tagRows}</tbody></table></div>
+      <p class="small muted" style="margin:6px 0 0">✓ = recorded with a source; ✓* = analytical hypothesis without a source; – = not recorded (not proof of absence). Open a country in Power groupings to see the sources.</p></div>
+    <div><h4>Shared interests</h4>${shared.length ? `<ul>${shared.map(([i, v]) => `<li>${esc(i)} — ${v.map(nm).join(", ")}</li>`).join("")}</ul>` : `<p class="small muted">No interest recorded by more than one member. Interests are coarse analytical tags.</p>`}</div>
+    <div><h4>Dependencies</h4>${ext.length ? `<ul>${ext.map(([a, b]) => `<li>${nm(a)} depends on <b>${nm(b)}</b> — outside the coalition</li>`).join("")}</ul>` : ""}${internal.length ? `<ul>${internal.map(([a, b]) => `<li>${nm(a)} depends on ${nm(b)} — inside the coalition</li>`).join("")}</ul>` : ""}${!ext.length && !internal.length ? '<p class="small muted">None recorded.</p>' : ""}
+      <p class="small muted" style="margin:6px 0 0">Dependencies are analytical (compute, cloud, model supply) unless sourced elsewhere in the map.</p></div>
+    <div><h4>Potential tensions</h4>${tens.length ? `<ul>${tens.map(t => `<li>${nm(t.a)} ↔ ${nm(t.b)}: ${esc(t.note)} ${t.hypothesis ? '<span class="chip s-reco">Hypothesis</span>' : ""} ${srcRefs(t.source_ids)}</li>`).join("")}</ul>` : `<p class="small muted">No tension recorded between these members. That reflects the dataset, not the world.</p>`}</div>`;
+}
+$("#coalPick").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const c = b.dataset.c; coal.has(c) ? coal.delete(c) : coal.add(c); renderCoalition(); });
+$("#coalPresets").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; coal = new Set(PRESETS[+b.dataset.p][1]); renderCoalition(); });
+$("#coalClear").addEventListener("click", () => { coal = new Set(); renderCoalition(); });
+
+/* =================================================================
+   TIMELINE
+================================================================= */
+function renderTimeline() {
+  const jxs = [...new Set(D.TIMELINE.map(t => t.jx))].sort();
+  if (!$("#tlJx").options.length) $("#tlJx").innerHTML = `<option value="">All jurisdictions</option>` + jxs.map(j => `<option>${esc(j)}</option>`).join("");
+  const f = $("#tlJx").value;
+  const items = D.TIMELINE.filter(t => !f || t.jx === f).sort((a, b) => a.date.localeCompare(b.date));
+  let html = "", year = "", todayDone = false;
+  const toDate = s => new Date((s.length === 7 ? s + "-01" : s) + "T12:00:00");
+  items.forEach(t => {
+    const y = t.date.slice(0, 4);
+    if (!todayDone && toDate(t.date) > TODAY) { if (y !== year) { html += `<div class="tl-year">${y}</div>`; year = y; } html += `<div class="tl-today">TODAY · ${D.VERIFIED_ON}</div>`; todayDone = true; }
+    if (y !== year) { html += `<div class="tl-year">${y}</div>`; year = y; }
+    const fut = toDate(t.date) > TODAY;
+    html += `<div class="tl-item ${fut ? "future" : ""}"><span class="d">${esc(t.date)}</span><span class="l"><span class="lab">${esc(t.label)}</span><span class="chip">${esc(t.jx)}</span>${chipS(t.status)} ${srcRefs(t.src)}</span></div>`;
+  });
+  if (!todayDone) html += `<div class="tl-today">TODAY · ${D.VERIFIED_ON}</div>`;
+  $("#tl").innerHTML = html;
+}
+$("#tlJx").addEventListener("change", renderTimeline);
+
+/* =================================================================
+   SOURCES + ABOUT
+================================================================= */
+function renderSources() {
+  const q = ($("#srcQ").value || "").toLowerCase();
+  const rows = D.SOURCES.map(s => srcById[s.id]).filter(s => !q || [s.title, s.publisher, s.jurisdiction, s.notes, s.evidence_type].join(" ").toLowerCase().includes(q));
+  $("#srcTable").innerHTML = `<thead><tr><th>#</th><th>Source</th><th>Publisher</th><th>Date</th><th>Jurisdiction</th><th>Type</th><th>Confidence</th><th>Status</th><th>Used</th></tr></thead><tbody>` +
+    rows.map(s => `<tr><td class="mono">S${s.n}</td><td style="min-width:240px"><button type="button" class="src-ref" data-src="${s.id}" data-focus="${s.id}">details</button> <a class="src-row-title" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></td><td>${esc(s.publisher)}</td><td class="mono" style="white-space:nowrap">${esc(s.published)}</td><td>${esc(s.jurisdiction)}</td><td>${esc(s.evidence_type.replace(/_/g, " "))}</td><td>${esc(s.confidence)}</td><td>${s.fetched ? '<span class="chip v-primary">Opened</span>' : '<span class="chip">Cited</span>'}</td><td class="mono">${usage[s.id] || 0}</td></tr>`).join("") + `</tbody>`;
+}
+$("#srcQ").addEventListener("input", renderSources);
+
+function bar(list, key) {
+  const order = Object.keys(VER), cols = { verified_primary_source: "--ok", supported_secondary_source: "--great", partially_verified: "--majority", unverified: "--uncertain", research_required: "--rule" };
+  const n = list.length;
+  return `<div class="bar">${order.map(k => { const c = list.filter(x => x[key] === k).length; return c ? `<span style="width:${c / n * 100}%;background:var(${cols[k]})" title="${VER[k][2]}: ${c}"></span>` : ""; }).join("")}</div>
+    <div class="small muted">${order.map(k => `${VER[k][1]} ${list.filter(x => x[key] === k).length}`).join(" · ")}</div>`;
+}
+function renderAbout() {
+  $("#stats").innerHTML = `
+    <div class="stat"><b>${D.ACTORS.length} actors</b>${bar(D.ACTORS, "verification_status")}</div>
+    <div class="stat"><b>${D.RELATIONSHIPS.length} relationships</b>${bar(D.RELATIONSHIPS, "verification")}</div>
+    <div class="stat"><b>${D.POWERS.length} legal powers & duties</b>${bar(D.POWERS, "verification")}</div>
+    <div class="stat"><b>${D.SOURCES.length} sources</b><div class="small muted" style="margin-top:6px">${D.SOURCES.filter(s => s.fetched).length} opened directly in the research pass · ${D.SOURCES.filter(s => !s.fetched).length} cited from official or analytical references</div></div>`;
+  const verifiedList = D.POWERS.filter(p => p.verification === "verified_primary_source").map(p => `<li>${esc(p.jx)} — ${esc(p.title)}</li>`).join("");
+  const uncertainList = D.POWERS.filter(p => ["research_required", "unverified", "partially_verified"].includes(p.verification)).map(p => `<li>${esc(p.jx)} — ${esc(p.title)} <span class="muted">(${VER[p.verification][2]})</span></li>`).join("");
+  $("#readme").innerHTML = `
+<p>This is a working prototype of an evidence map of frontier AI governance. It asks who can request, compel, investigate and remedy when something goes wrong with a frontier model, and where those capacities run out. It is deliberately incomplete: unknowns are labelled rather than filled.</p>
+<h3>How the interface works</h3>
+<p><b>Network</b> draws every actor and relationship. Shape shows actor type, fill shows the active power-grouping lens, and line style shows how well a relationship is evidenced. Filters cover grouping, jurisdiction, incident stage (which legal powers an actor holds), technical capability, relationship type, verification state and actor type. Clicking a node opens its dossier; clicking an edge shows the evidence for it. <b>Power groupings</b> lists each country's classification and rationale; edits are saved in your browser and recolour the network. <b>Trace an incident</b> runs one hypothetical scenario through ten jurisdictions, alone or side by side. <b>Gaps</b> and <b>Opportunities</b> separate what is documented from what is inferred or proposed. <b>Build a coalition</b> compares capabilities, interests, dependencies and tensions without scoring. The <b>source drawer</b> opens from any <span class="mono">S#</span> reference.</p>
+<h3>How the data is organised</h3>
+<p>All records live in <code>data.js</code> as plain JavaScript objects: <code>SOURCES</code>, <code>ACTORS</code>, <code>RELATIONSHIPS</code>, <code>POWERS</code>, <code>CLASSIFY</code>, <code>COALITION</code>, <code>TENSIONS</code>, <code>GAPS</code>, <code>OPPORTUNITIES</code>, <code>TIMELINE</code> and <code>QUEUE</code>. Each legal power is its own condition-specific record — there is no single yes/no field for authority.</p>
+<h3>Adding an actor or relationship</h3>
+<pre>// 1. add the evidence
+{ id: "xx-doc", title: "...", url: "https://...", publisher: "...", published: "YYYY-MM-DD",
+  jurisdiction: "...", evidence_type: "primary_law", confidence: "high", fetched: true, notes: "What it establishes" }
+// 2. add the actor (A() fills defaults)
+A({ id: "xx-reg", name: "...", short: "...", actor_type: "regulator", jurisdiction: "Mexico",
+    formal_mandate: "...", legal_basis: "...", sources: ["xx-doc"], verification_status: "verified_primary_source" })
+// 3. add a relationship (set hypothesis:true if no source)
+R("xx-reg", "dev-openai", "compulsory_disclosure", { legal_basis: "...", status: "binding_in_force",
+    source_ids: ["xx-doc"], verification: "verified_primary_source", limitations: "..." })
+// 4. add a legal power for the incident trace
+P({ id: "mx-1", jx: "Mexico", question: "compel", actor: "xx-reg", title: "...", basis: "...", mode: "compulsory", ... })</pre>
+<p>To trace a new jurisdiction, add it to <code>JURISDICTIONS</code>. To place a new country in the lenses and coalition tool, add a <code>CLASSIFY</code> record with a rationale per grouping and a <code>COALITION</code> record whose tags each point to source IDs (an empty array means hypothesis).</p>
+<h3>How sources and verification states are managed</h3>
+<p>Verification states: <code>verified_primary_source</code> (law, regulator or official mandate, checked against what the source actually establishes — a body's description of its own mission is not enough for legal powers), <code>supported_secondary_source</code> (credible legal or research analysis), <code>partially_verified</code> (basis well established but source not re-read in this pass, or only part of the claim supported), <code>unverified</code> (a single weak source or none) and <code>research_required</code>. Policy statuses separate binding law in force, enacted but not yet applicable, voluntary arrangements, official proposals and analytical recommendations. Each source records whether it was opened directly in the research pass.</p>
+<h3>What has been verified</h3>
+<p>Powers checked against primary or official sources:</p><ul>${verifiedList}</ul>
+<p>Key points established along the way: the EU AI Office's GPAI enforcement powers apply from 2 August 2026 and the Digital Omnibus on AI (Regulation (EU) 2026/1744) moved high-risk deadlines to December 2027 and August 2028; the UK AI Security Institute has no statutory powers; China's AI Safety Governance Framework 2.0 is a TC260 technical document, while separate binding rules govern generative AI and incident reporting; US CIRCIA reporting is not yet required; the Council of Europe AI Convention is not in force.</p>
+<h3>What remains uncertain</h3>
+<ul>${uncertainList}</ul>
+<p>Article-level claims about the EU AI Act rest on legal analyses rather than a fresh reading of the consolidated text; the EU enforcement page could not be retrieved automatically. Many middle-power and Global Majority records rely on secondary trackers. See the research queue below.</p>
+<h3>Extending the dataset</h3>
+<p>Work through the research queue, starting with high-priority items. When a new source changes a legal status, update the record's <code>policy_status</code>, its verification state and <code>VERIFIED_ON</code>. Keep proposals and hypotheses visibly separate: use <code>hypothesis: true</code> on relationships and <code>kind: "proposal"</code> on opportunities. The prototype runs offline from local data; the only external load is the D3 library and web fonts.</p>`;
+  $("#queue").innerHTML = `<thead><tr><th>Priority</th><th>Item</th><th>Why</th></tr></thead><tbody>` + D.QUEUE.map(q => `<tr><td><span class="chip ${q.priority === "high" ? "m-compulsory" : ""}">${esc(q.priority)}</span></td><td>${esc(q.item)}</td><td class="muted">${esc(q.why)}</td></tr>`).join("") + `</tbody>`;
+}
+$("#copyJson").addEventListener("click", async () => {
+  const txt = JSON.stringify(D, null, 2);
+  try { await navigator.clipboard.writeText(txt); toast("Dataset copied as JSON"); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = txt; ta.style.cssText = "width:100%;height:200px"; $("#readme").prepend(ta); ta.select(); toast("Copy blocked — the JSON is selected above"); }
+});
+
+/* ---------------- boot ---------------- */
+renderLenses(); renderTrace(); renderGaps(); renderOpps(); renderCoalition(); renderTimeline(); renderSources(); renderAbout();
+route();
+})();
+</script>
+</body>
+</html>
