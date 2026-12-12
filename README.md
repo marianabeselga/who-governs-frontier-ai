@@ -1,11 +1,11 @@
 # Who Governs Frontier AI?
 
 **An evidence-based, interactive map of frontier AI governance.**
-Who has the power, information, expertise and practical capacity to govern frontier AI — and where are the gaps?
+Exploring the distribution of power, information, expertise, and capacity in frontier AI governance, and identifying key gaps in existing governance structures. Developed as part of the Frontier AI Governance course at BlueDot Impact.
 
-🔗 **Live site:** `https://<your-username>.github.io/<repo-name>/` *(replace after enabling GitHub Pages)*
+🔗 **Live site:** `https://github.io/marianabeselga/who-governs-frontier-ai` 
 
-Prototype v0.1 · Legal status last verified **27 October 2026** · by Mariana Ramos Soares Beselga
+Prototype v0.1 · Legal status last verified **27 October 2026** · by Mariana Beselga
 
 > Legal status changes quickly. Anything dated after 27 October 2026 is not reflected; check the research queue in the About view before citing a record.
 
@@ -14,14 +14,14 @@ Prototype v0.1 · Legal status last verified **27 October 2026** · by Mariana R
 No build step and no dependencies to install. The page is plain HTML + JavaScript; D3 and the web fonts load from CDNs.
 
 - **Locally:** open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit `http://localhost:8000`.
-- **GitHub Pages:** push this folder to a repository → *Settings → Pages → Build and deployment → Deploy from a branch* → branch `main`, folder `/ (root)` → Save. The site appears at `https://<your-username>.github.io/<repo-name>/` within a minute or two.
+- **GitHub Pages:** push this folder to a repository → *Settings → Pages → Build and deployment → Deploy from a branch* → branch `main`, folder `/ (root)` → Save. The site appears at `https://github.io/marianabeselga/who-governs-frontier-ai` within a minute or two.
 
 ## Repository contents
 
 | File | What it is |
 |---|---|
 | `index.html` | The interface (all five views, styles and scripts) |
-| `data.js` | The dataset: sources, actors, relationships, legal powers, groupings, gaps, opportunities, timeline, research queue |
+| `data.js` | The dataset: sources, actors, relationships, legal powers, groupings, ,gaps, opportunities, timeline, research queue |
 | `CITATION.cff` | Citation metadata (GitHub shows a "Cite this repository" button) |
 | `LICENSE` | MIT for code, CC BY 4.0 for the dataset |
 | `.nojekyll` | Tells GitHub Pages to serve files as they are |
@@ -31,10 +31,10 @@ Legal status checked: **27 October 2026**.
 ## How the interface works
 
 - **Network** — every actor and relationship. Shape = actor type; fill = power-grouping lens; line style = evidence quality (solid = sourced, long dash = partially verified, dotted = hypothesis/unverified, dash-dot = proposed reform). Filters: grouping, jurisdiction, incident stage (which legal powers an actor holds), technical capability, relationship type, verification state, actor type, hide hypotheses. Search, zoom, pan, drag. Click a node for its dossier (mandate, legal basis, powers, relationships, sources); click an edge for its evidence.
-- **Power groupings** — great powers / middle powers / Global Majority as lenses on the same network. Countries can sit in several. Each classification has a rationale; both are editable in the page (saved in the viewer's browser) and recolour the network.
-- **Trace an incident** — a labelled hypothetical (agent intrusion + attempted weight exfiltration) run through 10 jurisdictions, alone or up to three side by side, across: reporting duties; 1 request; 2 compel; 3 investigate; 4 remedy. Each power shows mode (voluntary / compulsory / criminal), policy status, verification, conditions, limitations, evidence, capacity, cooperation needed, remedies and sources. Missing records say `research_required`, never "no power".
+- **Power groupings** — great powers / middle powers / Global Majority as lenses on the same network. Countries can sit in several. Each classification has a rationale; both are editable on the page (saved in the viewer's browser) and recolor the network.
+- **Trace an incident** — a labeled hypothetical (agent intrusion + attempted weight exfiltration) run through 10 jurisdictions, alone or up to three side by side, across: reporting duties; 1 request; 2 compel; 3 investigate; 4 remedy. Each power shows mode (voluntary / compulsory / criminal), policy status, verification, conditions, limitations, evidence, capacity, cooperation needed, remedies and sources. Missing records say `research_required`, never "no power".
 - **Gaps** — six categories; each gap marked documented / inferred / under investigation.
-- **Opportunities & Build a coalition** — existing initiatives vs. proposals (dashed, labelled "not implemented"); coalition tool shows capability coverage, shared interests, dependencies and tensions, with no numeric scores.
+- **Opportunities & Build a coalition** — existing initiatives vs. proposals (dashed, labeled "not implemented"); coalition tool shows capability coverage, shared interests, dependencies and tensions, with no numeric scores.
 - **Timeline**, **Sources** (searchable, with "opened" vs "cited" flag), **About** (stats, verified/uncertain lists, research queue, copy dataset as JSON). Any `S#` button opens the source drawer.
 
 ## Adding records
@@ -62,7 +62,7 @@ States: `verified_primary_source`, `supported_secondary_source`, `partially_veri
 
 ## What is verified / uncertain
 
-See the About view, which lists both from the data. Main caveats: EU AI Act article-level claims rely on legal analyses, not a fresh read of the consolidated text; the Commission's enforcement page blocked automated retrieval; many middle-power and Global Majority records rely on secondary trackers; criminal-law routes are mostly `partially_verified` or `research_required`.
+See the About view, which lists both. Main caveats: EU AI Act article-level claims rely on legal analyses, not a fresh read of the consolidated text; the Commission's enforcement page blocked automated retrieval; many middle-power and Global Majority records rely on secondary trackers; criminal-law routes are mostly `partially_verified` or `research_required`.
 
 ## Extending
 
@@ -72,7 +72,7 @@ Work the research queue (About view / `QUEUE`), high priority first: AI Act Arts
 
 Use GitHub's "Cite this repository" button, or:
 
-> Beselga, M. R. S. (2026). *Who Governs Frontier AI? An evidence-based, interactive map of frontier AI governance* (Version 0.1) [Software and dataset].
+> Beselga, M. (2026). *Who Governs Frontier AI? An evidence-based, interactive map of frontier AI governance* (Version 0.1) [Software and dataset].
 
 ## License
 
