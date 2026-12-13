@@ -3,7 +3,7 @@
 **An evidence-based, interactive map of frontier AI governance.**
 Exploring the distribution of power, information, expertise, and capacity in frontier AI governance, and identifying key gaps in existing governance structures. Developed as part of the Frontier AI Governance course at BlueDot Impact.
 
-🔗 **Live site:** `https://github.com/marianabeselga/who-governs-frontier-ai/` 
+🔗 **Live site:** `https://marianabeselga.github.io/who-governs-frontier-ai/` 
 
 Prototype v0.1 · Legal status last verified **27 October 2026** · by Mariana Beselga
 
@@ -14,7 +14,7 @@ Prototype v0.1 · Legal status last verified **27 October 2026** · by Mariana B
 No build step and no dependencies to install. The page is plain HTML + JavaScript; D3 and the web fonts load from CDNs.
 
 - **Locally:** open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit `http://localhost:8000`.
-- **GitHub Pages:** push this folder to a repository → *Settings → Pages → Build and deployment → Deploy from a branch* → branch `main`, folder `/ (root)` → Save. The site appears at `https://github.com/marianabeselga/who-governs-frontier-ai/` within a minute or two.
+- **GitHub Pages:** push this folder to a repository → *Settings → Pages → Build and deployment → Deploy from a branch* → branch `main`, folder `/ (root)` → Save. The site appears at `https://marianabeselga.github.io/who-governs-frontier-ai/` within a minute or two.
 
 ## Repository contents
 
