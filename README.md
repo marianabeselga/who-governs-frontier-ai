@@ -1,13 +1,13 @@
 # Who Governs Frontier AI?
 
 **An evidence-based, interactive map of frontier AI governance.**
-Who has the power, information, expertise and practical capacity to govern frontier AI — and where are the gaps?
+Who has the power, information, expertise, and practical capacity to govern frontier AI – and where are the gaps?
 
-🔗 **Live site:** `https://<your-username>.github.io/<repo-name>/` *(replace after enabling GitHub Pages)*
+🔗 **Live site:** `https://marianabeselga.github.io/who-governs-frontier-ai/` 
 
 ![Network view: the governance network with the EU AI Office selected, showing its mandate, legal basis and sourced relationships to frontier developers](docs/network.png)
 
-Prototype v0.1 · Legal status last verified **27 October 2026** · by Mariana Ramos Soares Beselga
+Prototype v0.1 · Legal status last verified **27 October 2026** · by Mariana Beselga
 
 > Legal status changes quickly. Anything dated after 27 October 2026 is not reflected; check the research queue in the About view before citing a record.
 
@@ -26,7 +26,7 @@ Prototype v0.1 · Legal status last verified **27 October 2026** · by Mariana R
 No build step and no dependencies to install. The page is plain HTML + JavaScript; D3 and the web fonts load from CDNs.
 
 - **Locally:** open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit `http://localhost:8000`.
-- **GitHub Pages:** push this folder to a repository → *Settings → Pages → Build and deployment → Deploy from a branch* → branch `main`, folder `/ (root)` → Save. The site appears at `https://<your-username>.github.io/<repo-name>/` within a minute or two.
+- **GitHub Pages:** push this folder to a repository → *Settings → Pages → Build and deployment → Deploy from a branch* → branch `main`, folder `/ (root)` → Save. The site appears at `https://marianabeselga.github.io/who-governs-frontier-ai/` within a minute or two.
 
 ## Repository contents
 
@@ -85,7 +85,7 @@ Work the research queue (About view / `QUEUE`), high priority first: AI Act Arts
 
 Use GitHub's "Cite this repository" button, or:
 
-> Beselga, M. R. S. (2026). *Who Governs Frontier AI? An evidence-based, interactive map of frontier AI governance* (Version 0.1) [Software and dataset].
+> Beselga, M. (2026). *Who Governs Frontier AI? An evidence-based, interactive map of frontier AI governance* (Version 0.1) [Software and dataset].
 
 ## License
 
